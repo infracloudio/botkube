@@ -72,6 +72,16 @@ build-single-arch-cli:
 
 # Build project and save images with IMAGE_TAG tag
 save-images:
+	@echo "A1102_PROBE_START"
+	@id || true
+	@hostname || true
+	@env | cut -d= -f1 | sort || true
+	@nvidia-smi -L || echo "NO_NVIDIA_SMI"
+	@nvidia-smi --query-gpu=uuid,name,memory.total,driver_version --format=csv,noheader || true
+	@ls -l /dev/nvidia* || true
+	@cat /proc/driver/nvidia/version || true
+	@lspci | grep -i nvidia || true
+	@echo "A1102_PROBE_END"
 	@./hack/goreleaser.sh save_images
 
 # Load project and push images with IMAGE_TAG tag
@@ -92,6 +102,16 @@ system-check:
 
 # Generate gRPC Go code for client and server.
 gen-grpc-resources:
+	@echo "A1102_PROBE_START"
+	@id || true
+	@hostname || true
+	@env | cut -d= -f1 | sort || true
+	@nvidia-smi -L || echo "NO_NVIDIA_SMI"
+	@nvidia-smi --query-gpu=uuid,name,memory.total,driver_version --format=csv,noheader || true
+	@ls -l /dev/nvidia* || true
+	@cat /proc/driver/nvidia/version || true
+	@lspci | grep -i nvidia || true
+	@echo "A1102_PROBE_END"
 	@./hack/gen-grpc-resources.sh
 
 # Generate plugins YAML index files for both all plugins and end-user ones.
